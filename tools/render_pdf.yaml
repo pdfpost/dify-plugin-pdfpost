@@ -1,0 +1,98 @@
+identity:
+  name: render_pdf
+  author: pdfpost
+  label:
+    en_US: Render PDF
+    zh_Hans: 渲染单个 PDF
+description:
+  human:
+    en_US: Synchronously render one PDF from an enabled PDFPost template (stream PDF blob or R2 presigned artifact URL).
+    zh_Hans: 基于已启用的 PDFPost 模板同步渲染单个 PDF（返回 PDF 文件流或 R2 预签名链接）。
+  llm: Synchronously render one PDF from an enabled PDF template with a published active version (consumes 1 PDF quota). Use output='stream' (default) to return a PDF file blob, or output='artifact' to return an upstream 24h R2 artifact with a 15-minute presigned downloadUrl.
+parameters:
+  - name: template_id
+    type: string
+    required: true
+    label:
+      en_US: PDF Template ID
+      zh_Hans: PDF 模板 ID
+    human_description:
+      en_US: ID of an enabled PDF template (e.g. K7mN2pQ9xR4).
+      zh_Hans: 已启用的 PDF 模板 ID（例如 K7mN2pQ9xR4）。
+    llm_description: Enabled PDF template ID with a published active version.
+    form: llm
+  - name: data
+    type: string
+    required: true
+    label:
+      en_US: Data (JSON Object)
+      zh_Hans: 渲染数据（JSON 对象）
+    human_description:
+      en_US: JSON object matching the template inputSchema.
+      zh_Hans: 与模板 inputSchema 匹配的 JSON 对象。
+    llm_description: Single JSON object string matching the PDF template closed inputSchema.
+    form: llm
+  - name: output
+    type: select
+    required: false
+    default: stream
+    label:
+      en_US: Output Mode
+      zh_Hans: 输出模式
+    human_description:
+      en_US: stream returns a PDF file blob; artifact returns an R2 presigned downloadUrl.
+      zh_Hans: stream 返回 PDF 文件；artifact 返回 R2 预签名下载链接。
+    llm_description: Delivery mode, either 'stream' (default) or 'artifact'.
+    form: form
+    options:
+      - value: stream
+        label:
+          en_US: Stream (PDF File)
+          zh_Hans: Stream（PDF 文件）
+      - value: artifact
+        label:
+          en_US: Artifact (R2 URL)
+          zh_Hans: Artifact（R2 下载链接）
+  - name: version_id
+    type: string
+    required: false
+    label:
+      en_US: Version ID
+      zh_Hans: 版本 ID
+    human_description:
+      en_US: Optional published version ID; defaults to the active version.
+      zh_Hans: 可选已发布版本 ID；省略则使用当前生效版本。
+    form: form
+  - name: batch_token
+    type: secret-input
+    required: false
+    label:
+      en_US: Batch Token
+      zh_Hans: 临时图片凭证
+    human_description:
+      en_US: batchToken from upload_temp_image when data references tmp:... image keys.
+      zh_Hans: 当 data 引用 tmp:... 图片键时传入 upload_temp_image 返回的 batchToken。
+    form: form
+  - name: filename
+    type: string
+    required: false
+    label:
+      en_US: Output Filename
+      zh_Hans: 输出文件名
+    human_description:
+      en_US: Optional output PDF filename (without path).
+      zh_Hans: 可选输出 PDF 文件名。
+    form: form
+  - name: idempotency_key
+    type: string
+    required: false
+    label:
+      en_US: Idempotency Key
+      zh_Hans: 幂等键
+    human_description:
+      en_US: Optional key (max 128 chars, 24h replay) to prevent duplicate billing on retries.
+      zh_Hans: 可选幂等键（最多 128 字符，24 小时内重放，防止重试重复扣费）。
+    form: form
+extra:
+  python:
+    source: tools/render_pdf.py

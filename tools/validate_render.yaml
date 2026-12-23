@@ -1,0 +1,68 @@
+identity:
+  name: validate_render
+  author: pdfpost
+  label:
+    en_US: Validate Render Data
+    zh_Hans: 校验渲染数据
+description:
+  human:
+    en_US: Zero-quota dry-run validation of render data against an enabled PDF template schema.
+    zh_Hans: 零扣费干跑校验渲染数据是否符合 PDF 模板 Schema。
+  llm: Dry-run validate a JSON object or non-empty array against an enabled PDF template inputSchema. Consumes zero quota and writes no audit log.
+parameters:
+  - name: template_id
+    type: string
+    required: true
+    label:
+      en_US: PDF Template ID
+      zh_Hans: PDF 模板 ID
+    human_description:
+      en_US: Enabled PDF template ID.
+      zh_Hans: 已启用的 PDF 模板 ID。
+    llm_description: Enabled PDF template ID.
+    form: llm
+  - name: data
+    type: string
+    required: true
+    label:
+      en_US: Data (JSON Object or Array)
+      zh_Hans: 数据（JSON 对象或数组）
+    human_description:
+      en_US: Single object or non-empty array to validate.
+      zh_Hans: 要校验的单个 JSON 对象或非空对象数组。
+    llm_description: JSON object or array string to dry-run validate.
+    form: llm
+  - name: strict
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Strict Mode
+      zh_Hans: 严格模式
+    human_description:
+      en_US: Reject unknown fields not declared in the template schema.
+      zh_Hans: 是否拒绝未在模板 Schema 中声明的字段。
+    form: form
+  - name: version_id
+    type: string
+    required: false
+    label:
+      en_US: Version ID
+      zh_Hans: 版本 ID
+    human_description:
+      en_US: Optional published version ID.
+      zh_Hans: 可选已发布版本 ID。
+    form: form
+  - name: batch_token
+    type: secret-input
+    required: false
+    label:
+      en_US: Batch Token
+      zh_Hans: 临时图片凭证
+    human_description:
+      en_US: Optional batchToken when data references tmp:... keys.
+      zh_Hans: 引用 tmp:... 图片时可选传入。
+    form: form
+extra:
+  python:
+    source: tools/validate_render.py

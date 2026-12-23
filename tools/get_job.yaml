@@ -1,0 +1,37 @@
+identity:
+  name: get_job
+  author: pdfpost
+  label:
+    en_US: Get Job Status
+    zh_Hans: 查询异步任务状态
+description:
+  human:
+    en_US: Query an async render or email delivery job status, progress, billing, errors, and ZIP link.
+    zh_Hans: 查询异步批量渲染或邮件投递任务的状态、进度、计费、错误信息及 ZIP 下载链接。
+  llm: Poll an asynchronous render or email delivery job by job_id. Render jobs require `render` scope; email jobs require `email` scope (Pro+). Set download_artifact=true to download the completed ZIP file blob.
+parameters:
+  - name: job_id
+    type: string
+    required: true
+    label:
+      en_US: Job ID
+      zh_Hans: 任务 ID
+    human_description:
+      en_US: Job ID returned by render_pdf_batch, deliver_email, or deliver_email_batch.
+      zh_Hans: 由 render_pdf_batch、deliver_email 或 deliver_email_batch 返回的 jobId。
+    llm_description: Async job ID to inspect.
+    form: llm
+  - name: download_artifact
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Download Artifact ZIP
+      zh_Hans: 下载 ZIP 产物
+    human_description:
+      en_US: Download and return the ZIP file blob when downloadUrl is available and not expired.
+      zh_Hans: 若存在未过期的 downloadUrl，自动下载并返回 ZIP 文件。
+    form: form
+extra:
+  python:
+    source: tools/get_job.py

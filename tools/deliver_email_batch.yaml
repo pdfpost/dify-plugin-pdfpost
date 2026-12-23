@@ -1,0 +1,124 @@
+identity:
+  name: deliver_email_batch
+  author: pdfpost
+  label:
+    en_US: Deliver Email Batch
+    zh_Hans: 批量发送邮件
+description:
+  human:
+    en_US: Queue a batch of email deliveries for one template (Pro+ plan), with optional wait_for_completion polling.
+    zh_Hans: 按指定邮件模板批量异步投递邮件（Pro+ 方案），支持可选轮询等待完成。
+  llm: Queue a batch of email deliveries (202 + jobId, email scope, Pro+). recipients is a non-empty JSON array of {to, cc?, replyTo?, data?}. Set wait_for_completion=true to poll until terminal status.
+parameters:
+  - name: email_template_id
+    type: string
+    required: true
+    label:
+      en_US: Email Template ID
+      zh_Hans: 邮件模板 ID
+    human_description:
+      en_US: Enabled email template ID.
+      zh_Hans: 已启用的邮件模板 ID。
+    llm_description: Enabled email template ID with a published active version.
+    form: llm
+  - name: recipients
+    type: string
+    required: true
+    label:
+      en_US: Recipients (JSON Array)
+      zh_Hans: 收件人列表（JSON 数组）
+    human_description:
+      en_US: Non-empty JSON array [{to, cc?, replyTo?, data?}].
+      zh_Hans: 非空 JSON 数组 [{to, cc?, replyTo?, data?}]。
+    llm_description: Non-empty JSON array string of recipient objects.
+    form: llm
+  - name: attachments
+    type: string
+    required: false
+    label:
+      en_US: Attachments Override (JSON Array)
+      zh_Hans: 附件覆写（JSON 数组）
+    human_description:
+      en_US: Optional JSON array [{pdfTemplateId, pdfVersionId?, filenameRule, dataPath?}]. Pass [] for none.
+      zh_Hans: 可选 JSON 数组 [{pdfTemplateId, pdfVersionId?, filenameRule, dataPath?}]。
+    form: form
+  - name: version_id
+    type: string
+    required: false
+    label:
+      en_US: Version ID
+      zh_Hans: 版本 ID
+    human_description:
+      en_US: Optional published email version ID.
+      zh_Hans: 可选已发布邮件版本 ID。
+    form: form
+  - name: channel_id
+    type: string
+    required: false
+    label:
+      en_US: Mail Channel ID
+      zh_Hans: 发信通道 ID
+    human_description:
+      en_US: Optional explicit mail channel ID (mutually exclusive with routing_rule_id).
+      zh_Hans: 可选指定发信通道 ID（与 routing_rule_id 互斥）。
+    form: form
+  - name: routing_rule_id
+    type: string
+    required: false
+    label:
+      en_US: Routing Rule ID
+      zh_Hans: 路由规则 ID
+    human_description:
+      en_US: Optional explicit routing rule ID (mutually exclusive with channel_id).
+      zh_Hans: 可选指定路由规则 ID（与 channel_id 互斥）。
+    form: form
+  - name: idempotency_key
+    type: string
+    required: false
+    label:
+      en_US: Idempotency Key
+      zh_Hans: 幂等键
+    human_description:
+      en_US: Optional key (max 128 chars, 24h replay).
+      zh_Hans: 可选幂等键（最多 128 字符，24 小时重放）。
+    form: form
+  - name: wait_for_completion
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Wait for Completion
+      zh_Hans: 等待任务完成
+    human_description:
+      en_US: Poll get_job until succeeded, partial_failed, or failed.
+      zh_Hans: 轮询任务直到到达终态。
+    form: form
+  - name: poll_interval_seconds
+    type: number
+    required: false
+    default: 2
+    min: 1
+    max: 30
+    label:
+      en_US: Poll Interval (Seconds)
+      zh_Hans: 轮询间隔（秒）
+    human_description:
+      en_US: Initial poll interval in seconds.
+      zh_Hans: 初始轮询间隔（秒）。
+    form: form
+  - name: poll_timeout_seconds
+    type: number
+    required: false
+    default: 120
+    min: 5
+    max: 600
+    label:
+      en_US: Poll Timeout (Seconds)
+      zh_Hans: 轮询超时（秒）
+    human_description:
+      en_US: Maximum wait time in seconds before timeout.
+      zh_Hans: 最长等待时间（秒）。
+    form: form
+extra:
+  python:
+    source: tools/deliver_email_batch.py

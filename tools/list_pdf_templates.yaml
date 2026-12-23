@@ -1,0 +1,93 @@
+identity:
+  name: list_pdf_templates
+  author: pdfpost
+  label:
+    en_US: List PDF Templates
+    zh_Hans: 列出 PDF 模板
+description:
+  human:
+    en_US: Discover PDF templates in this workspace with variable hints and 30-day usage.
+    zh_Hans: 发现当前工作空间的 PDF 模板及其变量提示与近 30 天调用量。
+  llm: List PDF templates in this workspace (templates:read). Defaults to status='enabled'; pass status='all' to see drafts, disabled, and unlaunched templates.
+parameters:
+  - name: q
+    type: string
+    required: false
+    label:
+      en_US: Search Query
+      zh_Hans: 搜索关键词
+    human_description:
+      en_US: Case-insensitive keyword matched against template name and description.
+      zh_Hans: 按模板名称或描述模糊搜索（忽略大小写）。
+    llm_description: Optional search keyword.
+    form: llm
+  - name: category
+    type: select
+    required: false
+    label:
+      en_US: Category
+      zh_Hans: 分类
+    human_description:
+      en_US: Filter by template category.
+      zh_Hans: 按分类筛选模板。
+    form: form
+    options:
+      - value: trade
+        label: { en_US: Trade, zh_Hans: 外贸单证 }
+      - value: logistics
+        label: { en_US: Logistics, zh_Hans: 物流 }
+      - value: finance
+        label: { en_US: Finance, zh_Hans: 财务 }
+      - value: general
+        label: { en_US: General, zh_Hans: 通用 }
+      - value: other
+        label: { en_US: Other, zh_Hans: 其他 }
+  - name: status
+    type: select
+    required: false
+    default: enabled
+    label:
+      en_US: Status
+      zh_Hans: 状态
+    human_description:
+      en_US: Lifecycle status filter (defaults to enabled).
+      zh_Hans: 模板生命周期状态筛选（默认 enabled）。
+    llm_description: Filter by enabled, all, disabled, unlaunched, or has_draft.
+    form: llm
+    options:
+      - value: enabled
+        label: { en_US: Enabled, zh_Hans: 已启用 }
+      - value: all
+        label: { en_US: All, zh_Hans: 全部 }
+      - value: disabled
+        label: { en_US: Disabled, zh_Hans: 已停用 }
+      - value: unlaunched
+        label: { en_US: Unlaunched, zh_Hans: 未上线 }
+      - value: has_draft
+        label: { en_US: Has Draft, zh_Hans: 有草稿 }
+  - name: cursor
+    type: string
+    required: false
+    label:
+      en_US: Cursor
+      zh_Hans: 分页游标
+    human_description:
+      en_US: Opaque cursor from a previous nextCursor response.
+      zh_Hans: 上一页响应返回的 nextCursor。
+    form: form
+  - name: limit
+    type: number
+    required: false
+    default: 50
+    min: 1
+    max: 100
+    label:
+      en_US: Limit
+      zh_Hans: 返回数量
+    human_description:
+      en_US: Number of items to return (1-100).
+      zh_Hans: 返回数量上限（1-100）。
+    form: form
+extra:
+  python:
+    source: tools/list_pdf_templates.py

@@ -1,0 +1,72 @@
+identity:
+  name: list_email_templates
+  author: pdfpost
+  label:
+    en_US: List Email Templates
+    zh_Hans: 列出邮件模板
+description:
+  human:
+    en_US: Discover email templates with merged variable hints and 30-day usage (Pro+ plan).
+    zh_Hans: 发现邮件模板及其合并变量提示与近 30 天用量（Pro+ 方案）。
+  llm: List email templates in this workspace (templates:read, Pro+). Defaults to status='enabled'; pass status='all' to include drafts, disabled, and unlaunched templates.
+parameters:
+  - name: q
+    type: string
+    required: false
+    label:
+      en_US: Search Query
+      zh_Hans: 搜索关键词
+    human_description:
+      en_US: Case-insensitive keyword matched against name and description.
+      zh_Hans: 按名称或描述模糊搜索。
+    llm_description: Optional search keyword.
+    form: llm
+  - name: status
+    type: select
+    required: false
+    default: enabled
+    label:
+      en_US: Status
+      zh_Hans: 状态
+    human_description:
+      en_US: Lifecycle status filter (defaults to enabled).
+      zh_Hans: 状态筛选（默认 enabled）。
+    llm_description: Filter by enabled, all, disabled, unlaunched, or has_draft.
+    form: llm
+    options:
+      - value: enabled
+        label: { en_US: Enabled, zh_Hans: 已启用 }
+      - value: all
+        label: { en_US: All, zh_Hans: 全部 }
+      - value: disabled
+        label: { en_US: Disabled, zh_Hans: 已停用 }
+      - value: unlaunched
+        label: { en_US: Unlaunched, zh_Hans: 未上线 }
+      - value: has_draft
+        label: { en_US: Has Draft, zh_Hans: 有草稿 }
+  - name: cursor
+    type: string
+    required: false
+    label:
+      en_US: Cursor
+      zh_Hans: 分页游标
+    human_description:
+      en_US: Opaque pagination cursor from nextCursor.
+      zh_Hans: 上一页返回的 nextCursor。
+    form: form
+  - name: limit
+    type: number
+    required: false
+    default: 20
+    min: 1
+    max: 100
+    label:
+      en_US: Limit
+      zh_Hans: 返回数量
+    human_description:
+      en_US: Maximum items to return (1-100).
+      zh_Hans: 返回数量上限（1-100）。
+    form: form
+extra:
+  python:
+    source: tools/list_email_templates.py

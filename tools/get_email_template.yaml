@@ -1,0 +1,36 @@
+identity:
+  name: get_email_template
+  author: pdfpost
+  label:
+    en_US: Get Email Template
+    zh_Hans: 获取邮件模板详情
+description:
+  human:
+    en_US: Retrieve email template metadata, masked routing summary, attachments, and merged inputSchema (Pro+ plan).
+    zh_Hans: 获取邮件模板元数据、脱敏路由摘要、附件与合并 inputSchema（Pro+ 方案）。
+  llm: Get an email template's metadata, routing summary, attachments, and merged inputSchema (templates:read, Pro+). Call before deliver_email or deliver_email_batch.
+parameters:
+  - name: email_template_id
+    type: string
+    required: true
+    label:
+      en_US: Email Template ID
+      zh_Hans: 邮件模板 ID
+    human_description:
+      en_US: Email template ID (e.g. E6fG1hI4jK9).
+      zh_Hans: 邮件模板 ID（例如 E6fG1hI4jK9）。
+    llm_description: Email template ID.
+    form: llm
+  - name: version_id
+    type: string
+    required: false
+    label:
+      en_US: Version ID
+      zh_Hans: 版本 ID
+    human_description:
+      en_US: Optional version ID to inspect; defaults to active, then draft.
+      zh_Hans: 可选版本 ID；省略则优先返回生效版本，其次草稿。
+    form: form
+extra:
+  python:
+    source: tools/get_email_template.py

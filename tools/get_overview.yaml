@@ -1,0 +1,47 @@
+identity:
+  name: get_overview
+  author: pdfpost
+  label:
+    en_US: Get Usage Overview
+    zh_Hans: 获取用量概览
+description:
+  human:
+    en_US: Read workspace KPIs, trends, source breakdown, alerts, mail channel health, and template counts.
+    zh_Hans: 读取工作空间调用指标、趋势、三来源拆解、最近异常、发信渠道健康度与模板统计。
+  llm: Read workspace usage overview KPIs, trends, alerts, mail channel health, and template counts (workspace:overview).
+parameters:
+  - name: range
+    type: select
+    required: false
+    default: 7d
+    label:
+      en_US: Range
+      zh_Hans: 统计范围
+    human_description:
+      en_US: Lookback window (24h, 3d, 7d, or 30d).
+      zh_Hans: 回看时间窗口（24h、3d、7d 或 30d）。
+    llm_description: Range window, one of 24h, 3d, 7d (default), or 30d.
+    form: llm
+    options:
+      - value: 24h
+        label: { en_US: 24 Hours, zh_Hans: 近 24 小时 }
+      - value: 3d
+        label: { en_US: 3 Days, zh_Hans: 近 3 天 }
+      - value: 7d
+        label: { en_US: 7 Days, zh_Hans: 近 7 天 }
+      - value: 30d
+        label: { en_US: 30 Days, zh_Hans: 近 30 天 }
+  - name: tz
+    type: string
+    required: false
+    default: UTC
+    label:
+      en_US: Timezone
+      zh_Hans: 时区
+    human_description:
+      en_US: IANA timezone name (default UTC), e.g. Asia/Shanghai.
+      zh_Hans: IANA 时区名（默认 UTC），例如 Asia/Shanghai。
+    form: form
+extra:
+  python:
+    source: tools/get_overview.py

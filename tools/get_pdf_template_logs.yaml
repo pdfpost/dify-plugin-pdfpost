@@ -1,0 +1,88 @@
+identity:
+  name: get_pdf_template_logs
+  author: pdfpost
+  label:
+    en_US: Get PDF Template Logs
+    zh_Hans: 获取 PDF 模板日志
+description:
+  human:
+    en_US: Read recent audit logs for a PDF template (up to 100 entries, clipped to plan retention).
+    zh_Hans: 读取单个 PDF 模板最近的审计日志（最多 100 条，受方案保留期限制）。
+  llm: Read recent audit logs for a PDF template (logs:read). Filter by status, channel, or source.
+parameters:
+  - name: template_id
+    type: string
+    required: true
+    label:
+      en_US: PDF Template ID
+      zh_Hans: PDF 模板 ID
+    human_description:
+      en_US: PDF template ID.
+      zh_Hans: PDF 模板 ID。
+    llm_description: PDF template ID.
+    form: llm
+  - name: status
+    type: select
+    required: false
+    label:
+      en_US: Status
+      zh_Hans: 状态
+    human_description:
+      en_US: Optional log status filter.
+      zh_Hans: 可选日志状态筛选。
+    form: form
+    options:
+      - value: succeeded
+        label: { en_US: Succeeded, zh_Hans: 成功 }
+      - value: failed
+        label: { en_US: Failed, zh_Hans: 失败 }
+      - value: processing
+        label: { en_US: Processing, zh_Hans: 处理中 }
+  - name: channel
+    type: select
+    required: false
+    label:
+      en_US: Channel
+      zh_Hans: 渠道
+    human_description:
+      en_US: Optional channel filter (pdf or email).
+      zh_Hans: 可选渠道筛选（pdf 或 email）。
+    form: form
+    options:
+      - value: pdf
+        label: { en_US: PDF, zh_Hans: PDF }
+      - value: email
+        label: { en_US: Email, zh_Hans: 邮件 }
+  - name: source
+    type: select
+    required: false
+    label:
+      en_US: Source
+      zh_Hans: 来源
+    human_description:
+      en_US: Optional caller source filter (api, agent, console).
+      zh_Hans: 可选来源筛选（api、agent、console）。
+    form: form
+    options:
+      - value: api
+        label: { en_US: API, zh_Hans: API }
+      - value: agent
+        label: { en_US: Agent, zh_Hans: Agent }
+      - value: console
+        label: { en_US: Console, zh_Hans: 控制台 }
+  - name: limit
+    type: number
+    required: false
+    default: 20
+    min: 1
+    max: 100
+    label:
+      en_US: Limit
+      zh_Hans: 返回条数
+    human_description:
+      en_US: Maximum entries to return (1-100).
+      zh_Hans: 最大返回条数（1-100）。
+    form: form
+extra:
+  python:
+    source: tools/get_pdf_template_logs.py

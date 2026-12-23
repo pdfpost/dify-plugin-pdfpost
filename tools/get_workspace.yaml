@@ -1,0 +1,15 @@
+identity:
+  name: get_workspace
+  author: pdfpost
+  label:
+    en_US: Get Workspace & Quota
+    zh_Hans: 获取工作空间与配额
+description:
+  human:
+    en_US: Inspect current workspace plan, quota, entitlements, and API key scopes.
+    zh_Hans: 查询当前工作空间的套餐、剩余配额、能力上限与 API 密钥 Scope。
+  llm: Inspect workspace plan, PDF/email quota, entitlements (incl. maxBatchSize and allowEmailDelivery), and API key scopes (workspace:read).
+parameters: []
+extra:
+  python:
+    source: tools/get_workspace.py

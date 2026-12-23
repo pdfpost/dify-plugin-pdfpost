@@ -1,0 +1,74 @@
+identity:
+  name: upload_temp_image
+  author: pdfpost
+  label:
+    en_US: Upload Temp Image
+    zh_Hans: 上传临时渲染图片
+description:
+  human:
+    en_US: Upload a temporary static WebP or SVG image (<= 5 MiB) for dynamic PDF rendering and return batchToken + tmp key.
+    zh_Hans: 上传临时静态 WebP 或 SVG 图片（不超过 5 MiB）用于动态 PDF 渲染，返回 batchToken 与 tmp 图片键。
+  llm: Two-step helper that requests a PDFPost batch-token and uploads a static image/webp or image/svg+xml file (<= 5 MiB) directly to R2. Returns batchToken and key (tmp:{batchId}/{fileId}.{webp|svg}) to pass into render_pdf, render_pdf_batch, or validate_render.
+parameters:
+  - name: image_file
+    type: file
+    required: false
+    label:
+      en_US: Image File
+      zh_Hans: 图片文件
+    human_description:
+      en_US: Static WebP or SVG image file (<= 5 MiB).
+      zh_Hans: 静态 WebP 或 SVG 图片文件（<= 5 MiB）。
+    form: form
+  - name: image_base64
+    type: string
+    required: false
+    label:
+      en_US: Image Base64 (Fallback)
+      zh_Hans: 图片 Base64（备选）
+    human_description:
+      en_US: Optional raw base64 or data URI when no Dify file object is available.
+      zh_Hans: 当没有 Dify 文件对象时可传入 Base64 或 data URI。
+    form: form
+  - name: content_type
+    type: select
+    required: false
+    label:
+      en_US: Content Type Override
+      zh_Hans: MIME 类型覆盖
+    human_description:
+      en_US: Only image/webp (static) and image/svg+xml are accepted.
+      zh_Hans: 仅支持静态 image/webp 与 image/svg+xml。
+    form: form
+    options:
+      - value: image/webp
+        label:
+          en_US: image/webp
+          zh_Hans: image/webp
+      - value: image/svg+xml
+        label:
+          en_US: image/svg+xml
+          zh_Hans: image/svg+xml
+  - name: client_ref
+    type: string
+    required: false
+    label:
+      en_US: Client Reference
+      zh_Hans: 文件引用名
+    human_description:
+      en_US: Optional caller reference (max 120 chars).
+      zh_Hans: 可选调用方引用名（最多 120 字符）。
+    form: form
+  - name: existing_batch_token
+    type: secret-input
+    required: false
+    label:
+      en_US: Existing Batch Token
+      zh_Hans: 已有 Batch Token
+    human_description:
+      en_US: Optional existing batchToken to append this image to the same batch.
+      zh_Hans: 可选传入已有 batchToken 以将图片追加到同一批次。
+    form: form
+extra:
+  python:
+    source: tools/upload_temp_image.py

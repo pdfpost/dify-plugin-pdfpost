@@ -1,0 +1,135 @@
+identity:
+  name: render_pdf_batch
+  author: pdfpost
+  label:
+    en_US: Render PDF Batch
+    zh_Hans: 批量渲染 PDF
+description:
+  human:
+    en_US: Asynchronously render a batch of PDFs into a ZIP archive, with optional polling and ZIP download.
+    zh_Hans: 异步批量渲染多个 PDF 并打包为 ZIP，支持可选轮询等待完成并自动下载 ZIP。
+  llm: Submit an asynchronous batch PDF render job for an enabled template (202 + jobId). Set wait_for_completion=true to poll until terminal status, and download_zip=true to return the ZIP file blob.
+parameters:
+  - name: template_id
+    type: string
+    required: true
+    label:
+      en_US: PDF Template ID
+      zh_Hans: PDF 模板 ID
+    human_description:
+      en_US: Enabled PDF template ID.
+      zh_Hans: 已启用的 PDF 模板 ID。
+    llm_description: Enabled PDF template ID with a published active version.
+    form: llm
+  - name: data
+    type: string
+    required: true
+    label:
+      en_US: Batch Data (JSON Array)
+      zh_Hans: 批量数据（JSON 数组）
+    human_description:
+      en_US: Non-empty JSON array of objects; each item renders one PDF in the ZIP.
+      zh_Hans: 非空 JSON 对象数组，每项生成 ZIP 内的一份 PDF。
+    llm_description: Non-empty JSON array string of render-data objects.
+    form: llm
+  - name: filename
+    type: string
+    required: false
+    label:
+      en_US: ZIP Filename
+      zh_Hans: ZIP 文件名
+    human_description:
+      en_US: Optional output ZIP filename.
+      zh_Hans: 可选输出 ZIP 文件名。
+    form: form
+  - name: filename_rule
+    type: string
+    required: false
+    label:
+      en_US: Per-PDF Filename Rule (Liquid)
+      zh_Hans: 单文件命名规则（Liquid）
+    human_description:
+      en_US: Optional Liquid rule such as CI-{{ invoiceNo | strip | upcase }}.pdf.
+      zh_Hans: 可选受控 Liquid 命名规则，如 CI-{{ invoiceNo | strip | upcase }}.pdf。
+    form: form
+  - name: version_id
+    type: string
+    required: false
+    label:
+      en_US: Version ID
+      zh_Hans: 版本 ID
+    human_description:
+      en_US: Optional published version ID.
+      zh_Hans: 可选已发布版本 ID。
+    form: form
+  - name: batch_token
+    type: secret-input
+    required: false
+    label:
+      en_US: Batch Token
+      zh_Hans: 临时图片凭证
+    human_description:
+      en_US: batchToken from upload_temp_image if data uses tmp:... image keys.
+      zh_Hans: 引用 tmp:... 图片时传入的 batchToken。
+    form: form
+  - name: idempotency_key
+    type: string
+    required: false
+    label:
+      en_US: Idempotency Key
+      zh_Hans: 幂等键
+    human_description:
+      en_US: Optional key (max 128 chars, 24h replay).
+      zh_Hans: 可选幂等键（最多 128 字符，24 小时重放）。
+    form: form
+  - name: wait_for_completion
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Wait for Completion
+      zh_Hans: 等待任务完成
+    human_description:
+      en_US: Poll get_job until succeeded, partial_failed, or failed.
+      zh_Hans: 轮询任务直到到达终态（succeeded/partial_failed/failed）。
+    form: form
+  - name: poll_interval_seconds
+    type: number
+    required: false
+    default: 2
+    min: 1
+    max: 30
+    label:
+      en_US: Poll Interval (Seconds)
+      zh_Hans: 轮询间隔（秒）
+    human_description:
+      en_US: Initial poll interval in seconds (1.25x backoff up to 10s).
+      zh_Hans: 初始轮询间隔（1.25x 退避，上限 10 秒）。
+    form: form
+  - name: poll_timeout_seconds
+    type: number
+    required: false
+    default: 120
+    min: 5
+    max: 600
+    label:
+      en_US: Poll Timeout (Seconds)
+      zh_Hans: 轮询超时（秒）
+    human_description:
+      en_US: Maximum wait time in seconds before raising a timeout error with jobId.
+      zh_Hans: 最长等待时间（秒），超时错误会保留 jobId 便于续查。
+    form: form
+  - name: download_zip
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Download ZIP File
+      zh_Hans: 下载 ZIP 文件
+    human_description:
+      en_US: When wait_for_completion is true, download the ZIP artifact and return it as a file blob.
+      zh_Hans: 启用等待完成后自动下载 ZIP 并作为文件返回。
+    form: form
+extra:
+  python:
+    source: tools/render_pdf_batch.py

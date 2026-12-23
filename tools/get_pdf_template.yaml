@@ -1,0 +1,26 @@
+identity:
+  name: get_pdf_template
+  author: pdfpost
+  label:
+    en_US: Get PDF Template
+    zh_Hans: 获取 PDF 模板详情
+description:
+  human:
+    en_US: Retrieve PDF template metadata, closed inputSchema, computed summary, and 30-day metrics.
+    zh_Hans: 获取 PDF 模板元数据、封闭 inputSchema、计算公式摘要与近 30 天指标。
+  llm: Get a PDF template's full inputSchema, variable definitions, 30-day metrics, and email references (templates:read). Call this before validate_render or render_pdf.
+parameters:
+  - name: template_id
+    type: string
+    required: true
+    label:
+      en_US: PDF Template ID
+      zh_Hans: PDF 模板 ID
+    human_description:
+      en_US: PDF template ID (e.g. K7mN2pQ9xR4).
+      zh_Hans: PDF 模板 ID（例如 K7mN2pQ9xR4）。
+    llm_description: PDF template ID.
+    form: llm
+extra:
+  python:
+    source: tools/get_pdf_template.py

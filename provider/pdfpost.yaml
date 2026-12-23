@@ -1,0 +1,60 @@
+identity:
+  author: pdfpost
+  name: pdfpost
+  label:
+    en_US: PDFPost
+    zh_Hans: PDFPost
+  description:
+    en_US: Render PDFs, deliver emails with dynamic PDF attachments, validate data, upload temporary images, and inspect templates, logs, jobs, and quota via PDFPost Open API.
+    zh_Hans: 通过 PDFPost 开放 API 渲染 PDF、投递带动态 PDF 附件的邮件、干跑校验数据、上传临时图片，以及查询模板、日志、任务和配额。
+  icon: icon.svg
+  tags:
+    - productivity
+    - business
+    - utilities
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: API Key
+      zh_Hans: API 密钥
+    placeholder:
+      en_US: ppk_...
+      zh_Hans: ppk_...
+    help:
+      en_US: PDFPost API key (47 characters, starting with ppk_). Create one in Settings -> API Keys.
+      zh_Hans: PDFPost API 密钥（以 ppk_ 开头，共 47 位），请在控制台「设置 -> API 密钥」创建。
+    url: https://pdfpost.app/docs
+  base_url:
+    type: text-input
+    required: false
+    default: https://api.pdfpost.app/api/v1
+    label:
+      en_US: API Base URL
+      zh_Hans: API 基础地址
+    placeholder:
+      en_US: https://api.pdfpost.app/api/v1
+      zh_Hans: https://api.pdfpost.app/api/v1
+    help:
+      en_US: Optional override for self-hosted deployments. Bare origins are normalized to /api/v1.
+      zh_Hans: 私有化部署时可覆盖默认地址；仅填写域名时自动补全 /api/v1。
+tools:
+  - tools/render_pdf.yaml
+  - tools/render_pdf_batch.yaml
+  - tools/validate_render.yaml
+  - tools/upload_temp_image.yaml
+  - tools/deliver_email.yaml
+  - tools/deliver_email_batch.yaml
+  - tools/get_job.yaml
+  - tools/list_pdf_templates.yaml
+  - tools/get_pdf_template.yaml
+  - tools/get_pdf_template_logs.yaml
+  - tools/list_email_templates.yaml
+  - tools/get_email_template.yaml
+  - tools/get_email_template_logs.yaml
+  - tools/get_workspace.yaml
+  - tools/get_overview.yaml
+extra:
+  python:
+    source: provider/pdfpost.py

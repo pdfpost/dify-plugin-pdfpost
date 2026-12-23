@@ -1,0 +1,156 @@
+identity:
+  name: deliver_email
+  author: pdfpost
+  label:
+    en_US: Deliver Email
+    zh_Hans: 发送单封邮件
+description:
+  human:
+    en_US: Queue one email delivery with dynamic PDF attachments (Pro+ plan), with optional wait_for_completion polling.
+    zh_Hans: 通过 PDFPost 异步投递单封带动态 PDF 附件的邮件（Pro+ 方案），支持可选轮询等待完成。
+  llm: Queue one high-priority email delivery (202 + jobId, email scope, Pro+). Attachments override uses camelCase keys {pdfTemplateId, pdfVersionId?, filenameRule, dataPath?}. Set wait_for_completion=true to poll until terminal status and obtain the delivery receipt.
+parameters:
+  - name: email_template_id
+    type: string
+    required: true
+    label:
+      en_US: Email Template ID
+      zh_Hans: 邮件模板 ID
+    human_description:
+      en_US: Enabled email template ID (e.g. E6fG1hI4jK9).
+      zh_Hans: 已启用的邮件模板 ID（例如 E6fG1hI4jK9）。
+    llm_description: Enabled email template ID with a published active version.
+    form: llm
+  - name: to
+    type: string
+    required: true
+    label:
+      en_US: Recipient Email (To)
+      zh_Hans: 收件人邮箱（To）
+    human_description:
+      en_US: Single recipient email address.
+      zh_Hans: 单个收件人邮箱地址。
+    llm_description: Single recipient email address.
+    form: llm
+  - name: data
+    type: string
+    required: false
+    default: "{}"
+    label:
+      en_US: Data (JSON Object)
+      zh_Hans: 渲染数据（JSON 对象）
+    human_description:
+      en_US: Merged render data for email body and PDF attachments.
+      zh_Hans: 邮件正文与 PDF 附件的合并渲染数据。
+    llm_description: JSON object string matching the merged email template inputSchema.
+    form: llm
+  - name: cc
+    type: string
+    required: false
+    label:
+      en_US: CC Emails
+      zh_Hans: 抄送邮箱（CC）
+    human_description:
+      en_US: Comma-separated or JSON array of CC addresses (max 10).
+      zh_Hans: 逗号分隔或 JSON 数组格式的抄送地址（最多 10 个）。
+    form: form
+  - name: reply_to
+    type: string
+    required: false
+    label:
+      en_US: Reply-To Email
+      zh_Hans: 回复地址（Reply-To）
+    human_description:
+      en_US: Optional Reply-To email address.
+      zh_Hans: 可选 Reply-To 邮箱地址。
+    form: form
+  - name: attachments
+    type: string
+    required: false
+    label:
+      en_US: Attachments Override (JSON Array)
+      zh_Hans: 附件覆写（JSON 数组）
+    human_description:
+      en_US: Optional JSON array [{pdfTemplateId, pdfVersionId?, filenameRule, dataPath?}]. Pass [] for no attachments.
+      zh_Hans: 可选 JSON 数组 [{pdfTemplateId, pdfVersionId?, filenameRule, dataPath?}]，传 [] 可清空默认附件。
+    form: form
+  - name: version_id
+    type: string
+    required: false
+    label:
+      en_US: Version ID
+      zh_Hans: 版本 ID
+    human_description:
+      en_US: Optional published email template version ID.
+      zh_Hans: 可选已发布的邮件模板版本 ID。
+    form: form
+  - name: channel_id
+    type: string
+    required: false
+    label:
+      en_US: Mail Channel ID
+      zh_Hans: 发信通道 ID
+    human_description:
+      en_US: Optional explicit mail channel ID (mutually exclusive with routing_rule_id).
+      zh_Hans: 可选指定发信通道 ID（与 routing_rule_id 互斥）。
+    form: form
+  - name: routing_rule_id
+    type: string
+    required: false
+    label:
+      en_US: Routing Rule ID
+      zh_Hans: 路由规则 ID
+    human_description:
+      en_US: Optional explicit routing rule ID (mutually exclusive with channel_id).
+      zh_Hans: 可选指定路由规则 ID（与 channel_id 互斥）。
+    form: form
+  - name: idempotency_key
+    type: string
+    required: false
+    label:
+      en_US: Idempotency Key
+      zh_Hans: 幂等键
+    human_description:
+      en_US: Optional key (max 128 chars, 24h replay).
+      zh_Hans: 可选幂等键（最多 128 字符，24 小时重放）。
+    form: form
+  - name: wait_for_completion
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Wait for Completion
+      zh_Hans: 等待任务完成
+    human_description:
+      en_US: Poll get_job until succeeded, partial_failed, or failed.
+      zh_Hans: 轮询任务直到到达终态。
+    form: form
+  - name: poll_interval_seconds
+    type: number
+    required: false
+    default: 2
+    min: 1
+    max: 30
+    label:
+      en_US: Poll Interval (Seconds)
+      zh_Hans: 轮询间隔（秒）
+    human_description:
+      en_US: Initial poll interval in seconds.
+      zh_Hans: 初始轮询间隔（秒）。
+    form: form
+  - name: poll_timeout_seconds
+    type: number
+    required: false
+    default: 120
+    min: 5
+    max: 600
+    label:
+      en_US: Poll Timeout (Seconds)
+      zh_Hans: 轮询超时（秒）
+    human_description:
+      en_US: Maximum wait time in seconds before timeout.
+      zh_Hans: 最长等待时间（秒）。
+    form: form
+extra:
+  python:
+    source: tools/deliver_email.py
