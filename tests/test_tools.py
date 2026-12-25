@@ -203,7 +203,8 @@ def test_all_15_tools_end_to_end() -> None:
                 "email_template_id": "E1",
                 "to": "a@example.com",
                 "cc": "b@example.com, c@example.com",
-                "attachments": '[{"pdfTemplateId":"T1","filenameRule":"CI.pdf"}]',
+                "data": '{"customer":"Alice"}',
+                "attachments": '[{"pdfTemplateId":"T1","data":{"invoiceNo":"CI-1"}}]',
                 "wait_for_completion": True,
                 "poll_interval_seconds": 0.05,
                 "poll_timeout_seconds": 5,
@@ -211,13 +212,17 @@ def test_all_15_tools_end_to_end() -> None:
         )
     )
     assert de_msgs[0].message.json_object["messageId"] == "re_1"
+    deliver_req = next(r for r in state["requests"] if r.url.path == "/api/v1/deliver")
+    deliver_body = json.loads(deliver_req.content.decode())
+    assert deliver_body["data"] == {"customer": "Alice"}
+    assert deliver_body["attachments"] == [{"pdfTemplateId": "T1", "data": {"invoiceNo": "CI-1"}}]
 
     # 6. deliver_email_batch (with wait_for_completion)
     deb_msgs = list(
         _bind_tool(DeliverEmailBatchTool, transport)._invoke(
             {
                 "email_template_id": "E1",
-                "recipients": '[{"to":"x@example.com"}]',
+                "recipients": '[{"to":"x@example.com","data":{"customer":"X"},"attachments":[{"pdfTemplateId":"T1","data":{}}]}]',
                 "wait_for_completion": True,
                 "poll_interval_seconds": 0.05,
                 "poll_timeout_seconds": 5,
@@ -225,6 +230,10 @@ def test_all_15_tools_end_to_end() -> None:
         )
     )
     assert deb_msgs[0].message.json_object["completed"] == 2
+    batch_req = next(r for r in state["requests"] if r.url.path == "/api/v1/deliver/batch")
+    batch_body = json.loads(batch_req.content.decode())
+    assert "attachments" not in batch_body
+    assert batch_body["recipients"][0]["attachments"] == [{"pdfTemplateId": "T1", "data": {}}]
 
     # 7. get_job (with download_artifact)
     j_msgs = list(_bind_tool(GetJobTool, transport)._invoke({"job_id": "JB1", "download_artifact": True}))

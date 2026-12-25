@@ -8,7 +8,7 @@ description:
   human:
     en_US: Queue a batch of email deliveries for one template (Pro+ plan), with optional wait_for_completion polling.
     zh_Hans: 按指定邮件模板批量异步投递邮件（Pro+ 方案），支持可选轮询等待完成。
-  llm: Queue a batch of email deliveries (202 + jobId, email scope, Pro+). recipients is a non-empty JSON array of {to, cc?, replyTo?, data?}. Set wait_for_completion=true to poll until terminal status.
+  llm: "Queue a batch of email deliveries (202 + jobId, email scope, Pro+). recipients is a non-empty JSON array of {to, cc?, replyTo?, data?, attachments?: [{pdfTemplateId, data?}]} where data is email-only and attachments is per-slot PDF data (data:{} skips a slot and its PDF quota; no top-level attachments). Set wait_for_completion=true to poll until terminal status."
 parameters:
   - name: email_template_id
     type: string
@@ -28,20 +28,10 @@ parameters:
       en_US: Recipients (JSON Array)
       zh_Hans: 收件人列表（JSON 数组）
     human_description:
-      en_US: Non-empty JSON array [{to, cc?, replyTo?, data?}].
-      zh_Hans: 非空 JSON 数组 [{to, cc?, replyTo?, data?}]。
-    llm_description: Non-empty JSON array string of recipient objects.
+      en_US: "Non-empty JSON array [{to, cc?, replyTo?, data?, attachments?: [{pdfTemplateId, data?}]}]. Pass data:{} on a slot to skip that PDF."
+      zh_Hans: "非空 JSON 数组 [{to, cc?, replyTo?, data?, attachments?: [{pdfTemplateId, data?}]}]，某槽位传 data:{} 可跳过渲染与计费。"
+    llm_description: "Non-empty JSON array string of recipient objects with email-only data and slot-ordered attachments [{pdfTemplateId, data?}]."
     form: llm
-  - name: attachments
-    type: string
-    required: false
-    label:
-      en_US: Attachments Override (JSON Array)
-      zh_Hans: 附件覆写（JSON 数组）
-    human_description:
-      en_US: Optional JSON array [{pdfTemplateId, pdfVersionId?, filenameRule, dataPath?}]. Pass [] for none.
-      zh_Hans: 可选 JSON 数组 [{pdfTemplateId, pdfVersionId?, filenameRule, dataPath?}]。
-    form: form
   - name: version_id
     type: string
     required: false

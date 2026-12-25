@@ -6,9 +6,9 @@ identity:
     zh_Hans: 获取邮件模板详情
 description:
   human:
-    en_US: Retrieve email template metadata, masked routing summary, attachments, and merged inputSchema (Pro+ plan).
-    zh_Hans: 获取邮件模板元数据、脱敏路由摘要、附件与合并 inputSchema（Pro+ 方案）。
-  llm: Get an email template's metadata, routing summary, attachments, and merged inputSchema (templates:read, Pro+). Call before deliver_email or deliver_email_batch.
+    en_US: Retrieve email template metadata, masked routing summary, email inputSchema, and per-slot PDF attachment schemas (Pro+ plan).
+    zh_Hans: 获取邮件模板元数据、脱敏路由摘要、邮件 inputSchema 与各 PDF 附件槽位 Schema（Pro+ 方案）。
+  llm: Get an email template's metadata, routing summary, email inputSchema, and per-slot PDF attachment schemas (attachments[].{inputSchema, variables, sampleData}) (templates:read, Pro+). Call before deliver_email or deliver_email_batch.
 parameters:
   - name: email_template_id
     type: string

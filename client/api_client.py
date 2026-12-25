@@ -130,8 +130,6 @@ def format_error_hint(code: str, status: int, body: dict[str, Any]) -> str | Non
         return "Fix the request parameters described above; validation failures consume zero quota."
     if code == "schema_validation_failed":
         return "Fix the data fields listed in the error response; schema validation failures consume zero quota."
-    if code == "variable_schema_conflict":
-        return "An email variable conflicts with an attachment variable. Rename it or set attachment slot dataPath."
     if code == "batch_limit_exceeded":
         return "Reduce items/recipients to at most your plan maxBatchSize (Free 10 / Pro 100 / Business 200)."
     if code in ("quota_exceeded", "template_quota_exceeded", "mail_channel_quota_exceeded"):

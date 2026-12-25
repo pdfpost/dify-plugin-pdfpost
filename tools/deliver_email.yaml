@@ -8,7 +8,7 @@ description:
   human:
     en_US: Queue one email delivery with dynamic PDF attachments (Pro+ plan), with optional wait_for_completion polling.
     zh_Hans: 通过 PDFPost 异步投递单封带动态 PDF 附件的邮件（Pro+ 方案），支持可选轮询等待完成。
-  llm: Queue one high-priority email delivery (202 + jobId, email scope, Pro+). Attachments override uses camelCase keys {pdfTemplateId, pdfVersionId?, filenameRule, dataPath?}. Set wait_for_completion=true to poll until terminal status and obtain the delivery receipt.
+  llm: Queue one high-priority email delivery (202 + jobId, email scope, Pro+). data holds ONLY email template variables (subject, body, filenameRule). attachments is a slot-ordered JSON array [{"pdfTemplateId":"...","data":{...}}] matching the template slots (pass "data":{} on a slot to skip rendering and billing that PDF; no runtime slot override). Set wait_for_completion=true to poll until terminal status and obtain the delivery receipt.
 parameters:
   - name: email_template_id
     type: string
@@ -37,12 +37,12 @@ parameters:
     required: false
     default: "{}"
     label:
-      en_US: Data (JSON Object)
-      zh_Hans: 渲染数据（JSON 对象）
+      en_US: Email Data (JSON Object)
+      zh_Hans: 邮件数据（JSON 对象）
     human_description:
-      en_US: Merged render data for email body and PDF attachments.
-      zh_Hans: 邮件正文与 PDF 附件的合并渲染数据。
-    llm_description: JSON object string matching the merged email template inputSchema.
+      en_US: Email-only template variables (used for subject, body, and attachment filename rules).
+      zh_Hans: 仅邮件自身的模板变量（用于主题、正文及附件文件名规则）。
+    llm_description: JSON object string matching the email template's own inputSchema (subject, body, and filenameRule only).
     form: llm
   - name: cc
     type: string
@@ -67,13 +67,15 @@ parameters:
   - name: attachments
     type: string
     required: false
+    default: "[]"
     label:
-      en_US: Attachments Override (JSON Array)
-      zh_Hans: 附件覆写（JSON 数组）
+      en_US: Attachments Data (JSON Array)
+      zh_Hans: 附件渲染数据（JSON 数组）
     human_description:
-      en_US: Optional JSON array [{pdfTemplateId, pdfVersionId?, filenameRule, dataPath?}]. Pass [] for no attachments.
-      zh_Hans: 可选 JSON 数组 [{pdfTemplateId, pdfVersionId?, filenameRule, dataPath?}]，传 [] 可清空默认附件。
-    form: form
+      en_US: Slot-ordered JSON array [{"pdfTemplateId":"...","data":{...}}]. Pass "data":{} to skip a slot and its PDF quota; [] only when template has 0 attachments.
+      zh_Hans: 按模板槽位顺序传递的 JSON 数组 [{"pdfTemplateId":"...","data":{...}}]。传 "data":{} 可跳过该槽位渲染与计费；仅当模板无附件时可留 []。
+    llm_description: Slot-ordered JSON array string [{"pdfTemplateId":"...","data":{...}}] matching the email template version slots. Pass "data":{} on a slot to skip rendering and billing that PDF. Omit or pass "[]" only when the template has 0 attachment slots.
+    form: llm
   - name: version_id
     type: string
     required: false

@@ -6,8 +6,8 @@ identity:
     zh_Hans: 列出邮件模板
 description:
   human:
-    en_US: Discover email templates with merged variable hints and 30-day usage (Pro+ plan).
-    zh_Hans: 发现邮件模板及其合并变量提示与近 30 天用量（Pro+ 方案）。
+    en_US: Discover email templates with email variable hints, attachment summaries, and 30-day usage (Pro+ plan).
+    zh_Hans: 发现邮件模板及其邮件变量提示、附件槽位摘要与近 30 天用量（Pro+ 方案）。
   llm: List email templates in this workspace (templates:read, Pro+). Defaults to status='enabled'; pass status='all' to include drafts, disabled, and unlaunched templates.
 parameters:
   - name: q

@@ -8,7 +8,7 @@ Independent Git repository providing the Python Dify tool plugin (`dify-plugin` 
 - Always send `X-PDFPost-Source: agent` and `User-Agent: PDFPost-Agent/dify-plugin-pdfpost/0.1.0` to PDFPost API endpoints.
 - Never send `Authorization` or `X-PDFPost-Source` headers to Cloudflare R2 presigned URLs (`upload_temp_image` PUT, `download_artifact` GET).
 - Never auto-retry billed mutations (`POST /render`, `POST /render/batch`, `POST /deliver`, `POST /deliver/batch`); pass `Idempotency-Key` when provided.
-- Email attachment slot keys are camelCase: `{ pdfTemplateId, pdfVersionId?, filenameRule, dataPath? }`.
+- Email delivery separates variables: `POST /deliver` uses email-only `data` + slot-ordered `attachments: [{ pdfTemplateId, data }]` (`data: {}` skips a slot and its PDF quota); `POST /deliver/batch` puts `attachments` inside each `recipients[]` entry with no top-level `attachments`.
 - Async `wait_for_completion` polling uses 1.25x backoff (capped at 10s), honors HTTP `429 Retry-After`, and raises `JobPollTimeoutError` carrying `job_id` + `last_job`.
 - All YAML manifests and tool configs validate against `dify_plugin` Pydantic models in `tests/test_manifest_and_yamls.py`.
 
