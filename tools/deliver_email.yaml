@@ -51,8 +51,8 @@ parameters:
       en_US: CC Emails
       zh_Hans: 抄送邮箱（CC）
     human_description:
-      en_US: Comma-separated or JSON array of CC addresses (max 10).
-      zh_Hans: 逗号分隔或 JSON 数组格式的抄送地址（最多 10 个）。
+      en_US: "Comma-separated or JSON array of CC addresses (max 50; each unique CC counts as 1 email quota credit)."
+      zh_Hans: "逗号分隔或 JSON 数组格式的抄送地址（最多 50 个；每个去重 CC 计 1 个邮件额度）。"
     form: form
   - name: reply_to
     type: string

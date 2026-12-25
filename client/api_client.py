@@ -139,7 +139,7 @@ def format_error_hint(code: str, status: int, body: dict[str, Any]) -> str | Non
     if code == "attachments_size_exceeded":
         return "Rendered PDF attachments exceed the 18 MiB combined limit."
     if code == "recipient_limit_exceeded":
-        return "A single email allows at most 11 recipients total (to + up to 10 cc)."
+        return "A single email allows at most 51 recipients total (to + up to 50 cc)."
     if code == "invalid_deliver_routing":
         return "Specify only one of channel_id or routing_rule_id, or omit both to use the template default binding."
     if code == "email_template_routing_required":
